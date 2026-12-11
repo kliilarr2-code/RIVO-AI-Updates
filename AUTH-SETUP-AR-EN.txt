@@ -1,0 +1,36 @@
+# RIVO AI 0.3.0 — Supabase Authentication
+
+## What's included
+- Email/password account creation and sign-in.
+- Discord OAuth through the Supabase Auth provider.
+- Persistent local session with automatic refresh.
+- RIVO deep-link callback: `http://127.0.0.1:43821/auth/callback`.
+- All workspace UI is gated behind a valid sign-in session.
+- Sign out from the top bar.
+
+## Supabase dashboard configuration
+1. In **Authentication → URL Configuration → Redirect URLs**, add exactly:
+   `http://127.0.0.1:43821/auth/callback`
+2. In **Authentication → Providers → Discord**, enable Discord and save the Discord Client ID and Client Secret.
+3. In the Discord Developer Portal, set the OAuth2 redirect URL to:
+   `https://oufzidwevunthjiholjy.supabase.co/auth/v1/callback`
+4. For email/password, enable Email provider. If email confirmations are enabled, users must confirm their email before signing in.
+
+The app uses the Supabase project URL and publishable key configured in `src/auth.js`. The publishable key is intended for client-side use; never place a Supabase `service_role` key or Discord Client Secret in this app.
+
+## Run
+```powershell
+npm install
+npm run dev
+```
+
+## Build Windows installer
+```powershell
+npm run dist:win
+```
+
+RIVO starts a local-only OAuth callback listener at `http://127.0.0.1:43821/auth/callback` before opening Discord. Add this exact URL to Supabase Redirect URLs. The callback uses PKCE and exchanges the one-time code inside RIVO. If you change Supabase redirect settings, restart RIVO before trying Discord sign-in again. Do not set the Discord Developer Portal redirect to the local URL; Discord must continue using the Supabase callback URL shown below.
+
+## Notes
+- Auth tokens are stored in the local Electron renderer profile and refreshed when needed.
+- This is an app-level feature gate. Keep database access protected with Supabase Row Level Security (RLS) if you later store user data in Supabase.

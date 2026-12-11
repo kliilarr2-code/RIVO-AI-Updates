@@ -1,0 +1,9 @@
+RIVO AI - Windows EXE build
+
+1) Install Node.js LTS on Windows.
+2) Extract this folder.
+3) Double-click build-win.bat (internet is required the first time to download npm dependencies and Electron).
+4) The installer will be created in release\RIVO-AI-Setup-0.2.0-x64.exe
+
+This package is configured for Windows x64 NSIS installer and includes the RIVO AI app icon.
+The EXE has NOT been compiled in this environment; run the batch file on Windows to produce the installer.

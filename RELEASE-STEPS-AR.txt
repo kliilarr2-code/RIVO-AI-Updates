@@ -1,0 +1,17 @@
+RIVO AI — نشر تحديث Windows عبر GitHub Releases
+
+1) ارفع محتويات مجلد RIVO-AI إلى جذر المستودع، مع مجلد .github المخفي.
+2) من GitHub افتح Settings > Actions > General، وتأكد أن Workflow permissions تسمح بالقراءة والكتابة.
+3) ارفع التغييرات إلى الفرع الرئيسي.
+4) أنشئ Tag مطابقًا لرقم package.json مع v قبله. لهذه النسخة: v0.3.2
+5) ادفع الوسم إلى GitHub. سيعمل GitHub Actions ويبني NSIS وينشر Setup و latest.yml وملفات blockmap في Releases.
+6) يجب أن يكون الإصدار Published وليس Draft. لا ترفع ZIP المصدر إلى Releases بدل ملفات البناء.
+
+من جهازك بعد تثبيت Git:
+  git add .
+  git commit -m "RIVO AI 0.3.2 computer control and updater"
+  git push origin main
+  git tag v0.3.2
+  git push origin v0.3.2
+
+مهم: هذا التحديث لا يمكنه تحديث نسخة محمولة Portable؛ التحديث التلقائي مخصص لنسخة Windows NSIS المثبتة. يجب أن تكون النسخة الحالية مثبتة من Setup NSIS ومبنية بإعدادات electron-updater نفسها.

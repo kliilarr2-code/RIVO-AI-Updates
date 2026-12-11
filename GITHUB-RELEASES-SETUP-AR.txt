@@ -1,0 +1,33 @@
+RIVO AI — التحديث التلقائي عبر GitHub Releases
+
+المستودع:
+https://github.com/kliilarr2-code/RIVO-AI-Updates
+
+النشر التلقائي عبر GitHub Actions (الموصى به):
+1) ارفع محتويات مجلد RIVO-AI إلى جذر المستودع، وليس مجلد RIVO-AI كطبقة إضافية.
+2) تأكد أن .github/workflows/release.yml موجود في جذر المستودع ضمن مجلد .github.
+3) من Settings > Actions > General تأكد أن Workflow permissions تسمح بالقراءة والكتابة.
+4) غيّر رقم version في package.json وحدّث package-lock.json عند كل إصدار.
+5) ادفع التغييرات إلى main، ثم أنشئ Tag مثل v0.3.2 وادفعه.
+6) GitHub Actions يبني واجهة React ومثبت Windows ثم ينشر Setup و latest.yml وملفات blockmap في Releases.
+7) تحقق من نجاح المهمة ومن أن الإصدار Published وليس Draft.
+
+لا تحتاج إلى Personal Access Token عند النشر عبر GitHub Actions؛ يستخدم workflow الرمز المؤقت GITHUB_TOKEN بصلاحية contents: write.
+
+النشر المحلي الاختياري:
+1) أنشئ GitHub token بصلاحية Contents: Read and write للمستودع.
+2) انسخ .env.update.local.example إلى .env.update.local.
+3) ضع التوكن في السطر GH_TOKEN=...
+4) شغّل npm run publish:win من مجلد المشروع.
+5) لا تشارك ملف .env.update.local ولا ترفعه إلى GitHub؛ فهو مستثنى في .gitignore.
+
+إصلاح زر Copy code:
+يستخدم النسخ في نسخة Electron clipboard الأصلي عبر preload وIPC آمن، مع بديل للمتصفح أثناء التطوير.
+
+اختبار التحديث:
+ثبّت إصداراً أقدم من Setup، ثم انشر إصداراً برقم أعلى. افتح النسخة القديمة وانتظر فحص التحديث. لا تختبر التحديث بتشغيل npm run dev.
+
+مهم:
+- التحديث التلقائي مخصص لنسخة Windows NSIS المثبتة، وليس Portable.
+- لا ترفع ZIP المصدر إلى Releases بدلاً من ملفات البناء.
+- لا تضع GH_TOKEN داخل src أو ملفات التطبيق المثبت.

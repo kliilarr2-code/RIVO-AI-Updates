@@ -1,0 +1,25 @@
+إعداد تحديثات RIVO AI عبر Cloudflare R2
+======================================
+
+1) افتح https://dash.cloudflare.com/ ثم R2 Object Storage.
+2) أنشئ bucket بالاسم: rivo-updates
+3) من Settings > Public access فعّل الوصول العام عبر r2.dev (للتجربة) أو اربط Custom Domain (أفضل للإنتاج).
+4) انسخ Account ID من R2 Overview.
+5) من Manage R2 API Tokens أنشئ Token مخصصًا لهذا الـ bucket بصلاحية Object Read & Write. احتفظ بـ Access Key ID و Secret Access Key؛ لا ترسلهما لأحد ولا تضعهما داخل كود التطبيق.
+6) انسخ عنوان الوصول العام للـ bucket (مثال: https://pub-....r2.dev).
+7) انسخ .env.update.local.example إلى .env.update.local واملأ القيم محليًا:
+   R2_ACCOUNT_ID
+   R2_ACCESS_KEY_ID
+   R2_SECRET_ACCESS_KEY
+   R2_BUCKET=rivo-updates
+   R2_PUBLIC_BASE_URL=https://عنوانك-العام
+8) في package.json غيّر build.publish[0].url إلى:
+   https://عنوانك-العام/windows/
+   يجب أن ينتهي المسار بـ /windows/.
+9) شغّل publish-update-win.bat. سيبني نسخة Windows ثم يرفع EXE و blockmap أولًا و latest.yml أخيرًا.
+
+مهم:
+- ارفع الملفات من جهاز التطوير فقط. مفاتيح R2 السرية لا تدخل في التطبيق ولا في ملفات Vite ولا تُرفع إلى Git.
+- لا تشغّل التطبيق المثبت أثناء التطوير باعتباره اختبار تحديث؛ اختبر من نسخة EXE أقدم ثم انشر رقم إصدار أعلى.
+- رابط R2 العام للقراءة فقط. الرفع يتم بتوقيع AWS SigV4 من سكربت النشر محليًا.
+- ملف latest.yml لا يُعدّل يدويًا؛ electron-builder يولّده ويضع روابط التحديث حسب publish URL.

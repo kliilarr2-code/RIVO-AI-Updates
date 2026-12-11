@@ -1,0 +1,48 @@
+RIVO AI — UPDATE PACKAGE
+========================
+
+WHAT CHANGED
+------------
+- Natural conversation behavior: greetings and personal conversations are handled naturally; RIVO no longer repeatedly introduces itself as a programming specialist.
+- Stronger software engineering guidance and complete-project coding behavior.
+- Optional Creative Mode in the chat composer for more exploratory brainstorming and problem-solving. It does not bypass safety rules.
+- Individual cloud chat deletion.
+- Cloud chat saving fixed: conversations are now actually saved to Cloudflare R2, including the first conversation after sign-in.
+- Cloudflare R2-backed daily usage limit (20 messages/day on Free).
+- Coupon redemption is checked by a Cloudflare R2 function. The special coupon is stored as a SHA-256 hash in SQL and is not embedded in the desktop app code.
+- Subscription data foundation for Free/Premium. Premium checkout is intentionally not enabled yet; payment gateway will be integrated later.
+- Engine/provider/model details are removed from the normal settings UI.
+
+IMPORTANT — SUPABASE SETUP
+--------------------------
+1. Open your Cloudflare R2 project:
+   https://supabase.com/dashboard/project/oufzidwevunthjiholjy/sql/new
+2. Open supabase/schema.sql from this package.
+3. Copy the entire file into Cloudflare R2 SQL Editor and click RUN.
+4. Wait for the query to complete successfully.
+5. Restart RIVO AI.
+
+The SQL creates/updates:
+- rivo_chats
+- rivo_user_state
+- rivo_daily_usage
+- RLS policies that restrict rows to the signed-in user
+- rivo_consume_daily_message() for atomic daily limits
+- rivo_redeem_coupon(text) for server-verified coupon redemption
+
+BUILD ON WINDOWS
+----------------
+1. Install Node.js LTS if it is not already installed.
+2. Extract this ZIP to a normal folder.
+3. Open the extracted RIVO-AI folder.
+4. Double-click build-win.bat.
+5. Wait for npm install and the Windows build to finish.
+6. The installer will be created in the release folder.
+
+NOTES
+-----
+- This package contains the complete project source and lockfile, but excludes node_modules and old release installers. build-win.bat downloads/installs dependencies before packaging.
+- Payment processing is not active yet. Premium is a database plan foundation for later payment integration.
+- The Free plan limit is 20 messages per UTC day. Premium is prepared for 200 messages/day. The secret coupon grants unlimited usage to the account that redeems it.
+- The secret coupon itself is not written into the desktop application source. Its SHA-256 hash is in the SQL migration.
+- Cloudflare R2 SQL must be run by the project owner; this package cannot change your remote database automatically.

@@ -1,0 +1,44 @@
+RIVO AI — التحديث التلقائي عبر GitHub Releases
+================================================
+
+الحالة:
+- يستخدم التطبيق electron-updater للبحث عن الإصدارات المنشورة في GitHub Releases.
+- يفحص التحديث بعد تشغيل النسخة المثبتة، ثم كل 6 ساعات.
+- ينزّل التحديث في الخلفية، ثم يعرض خيار إعادة التشغيل الآن أو لاحقاً.
+- لا يعمل التحديث التلقائي في وضع التطوير (npm run dev).
+- التحديث التلقائي مخصص لنسخة Windows NSIS المثبتة، وليس Portable.
+
+إعداد المستودع لأول مرة:
+1) ارفع محتويات مجلد المشروع RIVO-AI إلى جذر المستودع:
+   https://github.com/kliilarr2-code/RIVO-AI-Updates
+   يجب أن يكون package.json و package-lock.json ومجلد .github في الجذر مباشرة.
+2) تأكد من وجود الملف .github/workflows/release.yml.
+3) من Settings > Actions > General تأكد أن صلاحيات Workflow تسمح بالقراءة والكتابة للمحتوى.
+4) تأكد أن المستودع Public حتى تتمكن نسخ التطبيق من تنزيل التحديثات.
+
+نشر إصدار جديد عبر GitHub Actions:
+1) غيّر version في package.json إلى رقم أعلى من الإصدار السابق.
+2) حدّث package-lock.json ليتطابق مع رقم الإصدار.
+3) ارفع التغييرات إلى الفرع main.
+4) أنشئ Tag مطابقاً للإصدار مع v قبله، مثال: v0.3.2.
+5) ادفع الـ Tag إلى GitHub. سيعمل GitHub Actions ويبني واجهة React ثم مثبت Windows وينشر ملفات التحديث.
+6) افتح GitHub > Actions وتأكد أن المهمة نجحت.
+7) افتح GitHub > Releases وتأكد أن الإصدار Published ويحتوي على ملف Setup و latest.yml وملفات blockmap.
+
+أوامر Git من مجلد المشروع:
+  git add .
+  git commit -m "RIVO AI release"
+  git push origin main
+  git tag v0.3.2
+  git push origin v0.3.2
+
+النشر المحلي الاختياري:
+- يمكن استخدام scripts/publish-update.mjs من جهاز المطور.
+- يتطلب ذلك ملف .env.update.local يحتوي GH_TOKEN بصلاحية Contents: Read and write.
+- لا ترفع هذا الملف إلى GitHub ولا تضع التوكن داخل التطبيق.
+- عند استخدام GitHub Actions لا تحتاج إلى إنشاء PAT؛ يستخدم workflow الرمز المؤقت GITHUB_TOKEN.
+
+مهم:
+- يجب تثبيت أول نسخة من ملف Setup الذي أنشأه electron-builder.
+- لا يكفي رفع ZIP المصدر إلى Releases؛ يجب نشر ملفات البناء و latest.yml.
+- لا تحذف ملفات الإصدارات السابقة إذا كانت هناك نسخ مثبتة تحتاج التحديث منها.
